@@ -37,7 +37,7 @@ class PublicContactRequest extends FormRequest
     {
         return [
             'name.required' => 'Please enter your name.',
-            'name.regex' => 'Please enter a valid name using letters, spaces, apostrophes, or hyphens only.',
+            'name.regex' => 'Please enter a valid name.',
             'email.required' => 'Please enter your email address.',
             'email.email' => 'Please provide a valid email address.',
             'message.required' => 'Please enter your message.',
