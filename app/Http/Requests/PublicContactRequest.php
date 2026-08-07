@@ -22,7 +22,7 @@ class PublicContactRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['required', 'string', 'max:255'],
+            'name' => ['required', 'string', 'max:255', 'regex:/^(?:\p{Lu}[\p{Ll}]*(?:[\'-]\p{Lu}?[\p{Ll}]+)*|\p{Ll}+(?:[\'-]\p{Ll}+)*|\p{Lu}+(?:[\'-]\p{Lu}+)*)(?:\s+(?:\p{Lu}[\p{Ll}]*(?:[\'-]\p{Lu}?[\p{Ll}]+)*|\p{Ll}+(?:[\'-]\p{Ll}+)*|\p{Lu}+(?:[\'-]\p{Lu}+)*))*$/u'],
             'email' => ['required', 'email', 'max:255'],
             'message' => ['required', 'string', 'max:5000'],
         ];
@@ -37,6 +37,7 @@ class PublicContactRequest extends FormRequest
     {
         return [
             'name.required' => 'Please enter your name.',
+            'name.regex' => 'Please enter a valid name using letters, spaces, apostrophes, or hyphens only.',
             'email.required' => 'Please enter your email address.',
             'email.email' => 'Please provide a valid email address.',
             'message.required' => 'Please enter your message.',
