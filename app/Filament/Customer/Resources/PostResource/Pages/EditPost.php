@@ -72,6 +72,7 @@ class EditPost extends EditRecord
                 'company_name',
                 'company_logo',
                 'application_link',
+                'application_email',
                 'salary_min_amount',
                 'salary_max_amount',
                 'salary_currency',

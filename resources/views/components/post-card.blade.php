@@ -22,6 +22,21 @@
         <p class="text-sm font-medium text-emerald-700 mb-2">{{ $post->formatted_salary_range }}</p>
     @endif
 
+    @php
+        $applicationLink = blank($post->application_link) ? null : $post->application_link;
+        $applicationEmail = blank($post->application_email) ? null : $post->application_email;
+    @endphp
+
+    @if ($applicationLink)
+        <p class="text-sm text-blue-700 mb-2">
+            Apply: <a href="{{ $applicationLink }}" class="underline hover:text-blue-900" target="_blank" rel="noopener noreferrer">{{ $applicationLink }}</a>
+        </p>
+    @elseif ($applicationEmail)
+        <p class="text-sm text-blue-700 mb-2">
+            Apply: <a href="mailto:{{ $applicationEmail }}" class="underline hover:text-blue-900">{{ $applicationEmail }}</a>
+        </p>
+    @endif
+
     <!-- Post Content Preview -->
     <p class="text-gray-700 mb-3 line-clamp-2">
         {{-- {{ Str::limit($post->content, 150) }} --}}

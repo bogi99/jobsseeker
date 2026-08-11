@@ -69,8 +69,29 @@ class PostResource extends Resource
                             ->label('Company Logo'),
                         Forms\Components\TextInput::make('application_link')
                             ->url()
+                            ->rule(function ($get): \Closure {
+                                return function (string $attribute, $value, \Closure $fail) use ($get): void {
+                                    if (blank($value) && blank($get('application_email'))) {
+                                        $fail('Please provide an application URL or application email.');
+                                    }
+                                };
+                            })
                             ->maxLength(255)
                             ->label('Application URL')
+                            ->hint('https://domain.com/applicationform')
+                            ->columnSpanFull(),
+                        Forms\Components\TextInput::make('application_email')
+                            ->email()
+                            ->rule(function ($get): \Closure {
+                                return function (string $attribute, $value, \Closure $fail) use ($get): void {
+                                    if (blank($value) && blank($get('application_link'))) {
+                                        $fail('Please provide an application URL or application email.');
+                                    }
+                                };
+                            })
+                            ->maxLength(255)
+                            ->label('Application Email')
+                            ->hint('user@domain.com')
                             ->columnSpanFull(),
                     ])
                     ->columns(2),

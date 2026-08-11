@@ -17,11 +17,11 @@
                     </div>
                     <div class="flex items-center gap-2">
                         <span class="h-2 w-2 rounded-full bg-sky-300"></span>
-                        <p>One-click onboarding — we'll email a verification link to activate your account</p>
+                        <p class=" animate-pulse text-red-600 text-lg"> One-click onboarding — we'll email a verification link to activate your account</p>
                     </div>
                     <div class="flex items-center gap-2">
                         <span class="h-2 w-2 rounded-full bg-indigo-300"></span>
-                        <p>Build teams, track tags, and invite collaborators</p>
+                        <p>Find and hire the talent you need</p>
                     </div>
                 </div>
             </section>

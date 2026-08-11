@@ -97,4 +97,34 @@ class JobsPageKeywordsTest extends TestCase
         $response->assertStatus(200);
         $response->assertSee('USD 90,000.00 - 120,000.00 Per year');
     }
+
+    public function test_jobs_index_displays_application_link_when_present_even_if_email_exists(): void
+    {
+        Post::factory()->create([
+            'is_active' => true,
+            'application_link' => 'https://apply.example/jobs/alpha-role',
+            'application_email' => 'alpha-role@example.test',
+        ]);
+
+        $response = $this->get('/jobs');
+
+        $response->assertStatus(200);
+        $response->assertSee('https://apply.example/jobs/alpha-role');
+        $response->assertDontSee('mailto:alpha-role@example.test');
+    }
+
+    public function test_jobs_index_displays_application_email_when_link_is_missing(): void
+    {
+        Post::factory()->create([
+            'is_active' => true,
+            'application_link' => null,
+            'application_email' => 'beta-role@example.test',
+        ]);
+
+        $response = $this->get('/jobs');
+
+        $response->assertStatus(200);
+        $response->assertSee('beta-role@example.test');
+        $response->assertSee('mailto:beta-role@example.test');
+    }
 }

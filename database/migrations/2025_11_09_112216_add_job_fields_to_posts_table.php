@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('company_name')->default('Unknown Company')->after('content');
             $table->string('company_logo')->nullable()->after('company_name');
             $table->string('application_link')->nullable()->after('company_logo');
+            $table->string('application_email')->nullable()->after('application_link');
         });
     }
 
@@ -30,6 +31,7 @@ return new class extends Migration
                 'company_name',
                 'company_logo',
                 'application_link',
+                'application_email',
             ]);
         });
     }
