@@ -2,8 +2,11 @@
     "agents": [
         "copilot"
     ],
+    "cloud": false,
     "editors": [
         "vscode"
     ],
-    "guidelines": []
+    "mcp": true,
+    "nightwatch": false,
+    "sail": false
 }

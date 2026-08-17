@@ -2,12 +2,15 @@
 
 namespace Tests\Feature;
 
+use App\Filament\Admin\PostResource\Pages\CreatePost;
 use App\Filament\Admin\PostResource\Pages\ListPosts;
 use App\Http\Middleware\EnsureAdminPanelAccess;
 use App\Models\Post;
 use App\Models\User;
 use App\Models\UserType;
+use Composer\InstalledVersions;
 use Filament\Facades\Filament;
+use Filament\Forms\Components\RichEditor;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -94,6 +97,40 @@ class AdminPanelAccessTest extends TestCase
             ->assertStatus(200);
     }
 
+    public function test_admin_user_can_access_users_resource_index_page()
+    {
+        $adminType = UserType::where('name', 'admin')->first();
+
+        /** @var User $user */
+        $user = User::factory()->createOne(['usertype_id' => $adminType->id]);
+
+        $this->actingAs($user, 'web');
+        Filament::auth()->login($user);
+
+        $this->get(route('filament.admin.resources.users.index'))
+            ->assertStatus(200);
+    }
+
+    public function test_admin_dashboard_displays_laravel_info_widget()
+    {
+        $adminType = UserType::where('name', 'admin')->first();
+
+        /** @var User $user */
+        $user = User::factory()->createOne(['usertype_id' => $adminType->id]);
+
+        $this->actingAs($user, 'web');
+        Filament::auth()->login($user);
+
+        $expectedLaravelVersion = InstalledVersions::getPrettyVersion('laravel/framework') ?? app()->version();
+
+        $this->get(route('filament.admin.pages.dashboard'))
+            ->assertStatus(200)
+            ->assertSee('Laravel')
+            ->assertSee($expectedLaravelVersion)
+            ->assertSee('PHP')
+            ->assertSee(PHP_VERSION);
+    }
+
     public function test_admin_posts_index_displays_company_logo_from_public_disk()
     {
         Storage::fake('public');
@@ -138,5 +175,21 @@ class AdminPanelAccessTest extends TestCase
         Livewire::test(ListPosts::class)
             ->assertCanSeeTableRecords([$post])
             ->assertTableColumnStateSet('formatted_salary_range', 'CAD 50.00 - 75.50 Per hour', $post);
+    }
+
+    public function test_admin_posts_create_uses_rich_editor_for_full_content()
+    {
+        $adminType = UserType::where('name', 'admin')->first();
+
+        /** @var User $user */
+        $user = User::factory()->createOne(['usertype_id' => $adminType->id]);
+
+        $this->actingAs($user, 'web');
+        Filament::auth()->login($user);
+
+        Livewire::test(CreatePost::class)
+            ->assertFormFieldExists('full_content', function (RichEditor $field): bool {
+                return $field instanceof RichEditor;
+            });
     }
 }

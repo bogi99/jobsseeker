@@ -27,7 +27,7 @@
         $applicationEmail = blank($post->application_email) ? null : $post->application_email;
     @endphp
 
-    @if ($applicationLink)
+    <!-- @if ($applicationLink)
         <p class="text-sm text-blue-700 mb-2">
             Apply: <a href="{{ $applicationLink }}" class="underline hover:text-blue-900" target="_blank" rel="noopener noreferrer">{{ $applicationLink }}</a>
         </p>
@@ -35,7 +35,7 @@
         <p class="text-sm text-blue-700 mb-2">
             Apply: <a href="mailto:{{ $applicationEmail }}" class="underline hover:text-blue-900">{{ $applicationEmail }}</a>
         </p>
-    @endif
+    @endif -->
 
     <!-- Post Content Preview -->
     <p class="text-gray-700 mb-3 line-clamp-2">

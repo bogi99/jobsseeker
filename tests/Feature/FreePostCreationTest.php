@@ -8,6 +8,7 @@ use App\Models\Enums\SalaryCurrency;
 use App\Models\Enums\SalaryPeriod;
 use App\Models\Post;
 use App\Models\User;
+use Filament\Forms\Components\RichEditor;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
 use Tests\TestCase;
@@ -35,9 +36,13 @@ class FreePostCreationTest extends TestCase
 
         // Then creating the post should work as a free post.
         Livewire::test(CreatePost::class)
+            ->assertFormFieldExists('full_content', function (RichEditor $field): bool {
+                return $field instanceof RichEditor;
+            })
             ->fillForm([
                 'title' => 'Free job title',
                 'content' => 'Short content',
+                'full_content' => '<p>Full content</p>',
                 'company_name' => 'Example Co',
                 'application_email' => 'free-job@example.test',
                 'salary_min_amount' => '50.00',
@@ -56,6 +61,7 @@ class FreePostCreationTest extends TestCase
             'user_id' => $user->id,
             'is_free' => true,
             'is_paid' => false,
+            'full_content' => '<p>Full content</p>',
             'salary_min_amount' => 5000,
             'salary_max_amount' => 7550,
             'salary_currency' => SalaryCurrency::CAD->value,
@@ -120,6 +126,7 @@ class FreePostCreationTest extends TestCase
             ->fillForm([
                 'title' => 'Updated free job title',
                 'content' => '<p>Updated short content</p>',
+                'full_content' => '<p>Updated full content</p>',
                 'company_name' => 'Example Co',
                 'application_email' => 'updated-free@example.test',
                 'user_id' => $user->id,
@@ -134,6 +141,7 @@ class FreePostCreationTest extends TestCase
             'id' => $post->id,
             'title' => 'Updated free job title',
             'content' => '<p>Updated short content</p>',
+            'full_content' => '<p>Updated full content</p>',
             'is_free' => true,
         ]);
     }
