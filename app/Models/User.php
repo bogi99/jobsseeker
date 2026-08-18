@@ -14,6 +14,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Config;
 
 class User extends Authenticatable implements FilamentUser, MustVerifyEmail
 {
@@ -130,6 +132,10 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail
      */
     public function prunable(): Builder
     {
-        return static::whereNull('email_verified_at')->where('created_at', '<=', now()->subDays(30));
+        $pruneAfterDays = max(1, (int) Config::get('auth.unverified_email_prune_days', 30));
+
+        return static::query()
+            ->whereNull('email_verified_at', 'and', false)
+            ->where('created_at', '<=', Carbon::now()->subDays($pruneAfterDays));
     }
 }

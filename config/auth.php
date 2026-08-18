@@ -1,5 +1,7 @@
 <?php
 
+use App\Models\User;
+
 return [
 
     /*
@@ -62,7 +64,7 @@ return [
     'providers' => [
         'users' => [
             'driver' => 'eloquent',
-            'model' => env('AUTH_MODEL', App\Models\User::class),
+            'model' => env('AUTH_MODEL', User::class),
         ],
 
         // 'users' => [
@@ -111,5 +113,17 @@ return [
     */
 
     'password_timeout' => env('AUTH_PASSWORD_TIMEOUT', 10800),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Unverified Email Pruning
+    |--------------------------------------------------------------------------
+    |
+    | The number of days to keep unverified users before they become eligible
+    | for model pruning.
+    |
+    */
+
+    'unverified_email_prune_days' => (int) env('USER_UNVERIFIED_EMAIL_PRUNE', 30),
 
 ];
