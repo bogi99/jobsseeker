@@ -13,6 +13,21 @@ class RegistrationEmailVerificationTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_registration_rejects_invalid_name_format(): void
+    {
+        $response = $this->from(route('customer.register'))->post(route('customer.register.store'), [
+            'name' => 'John123',
+            'email' => 'invalid-name@example.com',
+            'password' => 'password',
+            'password_confirmation' => 'password',
+        ]);
+
+        $response->assertRedirect(route('customer.register'));
+        $response->assertSessionHasErrors(['name']);
+
+        $this->assertDatabaseMissing('users', ['email' => 'invalid-name@example.com']);
+    }
+
     public function test_registration_sends_verification_notification(): void
     {
         Notification::fake();

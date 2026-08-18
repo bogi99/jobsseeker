@@ -22,9 +22,11 @@ class CustomerRegistrationController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
+            'name' => ['required', 'string', 'max:255', 'regex:/^(?:\p{Lu}[\p{Ll}]*(?:[\'-]\p{Lu}?[\p{Ll}]+)*|\p{Ll}+(?:[\'-]\p{Ll}+)*|\p{Lu}+(?:[\'-]\p{Lu}+)*)(?:\s+(?:\p{Lu}[\p{Ll}]*(?:[\'-]\p{Lu}?[\p{Ll}]+)*|\p{Ll}+(?:[\'-]\p{Ll}+)*|\p{Lu}+(?:[\'-]\p{Lu}+)*))*$/u'],
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'confirmed', Password::min(8)],
+        ], [
+            'name.regex' => 'Please enter a valid name.',
         ]);
 
         $customerType = UserType::where('name', 'customer')->first();
