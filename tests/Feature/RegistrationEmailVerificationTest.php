@@ -63,4 +63,19 @@ class RegistrationEmailVerificationTest extends TestCase
 
         $this->assertNotNull($user->fresh()->email_verified_at);
     }
+
+    public function test_email_can_be_verified_with_signed_url_without_existing_session(): void
+    {
+        $user = User::factory()->create(['email_verified_at' => null]);
+
+        $url = URL::temporarySignedRoute(
+            'verification.verify',
+            now()->addMinutes(60),
+            ['id' => $user->id, 'hash' => sha1($user->email)]
+        );
+
+        $this->get($url)->assertRedirect(route('jobs.index'));
+
+        $this->assertNotNull($user->fresh()->email_verified_at);
+    }
 }
