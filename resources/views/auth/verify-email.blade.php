@@ -9,7 +9,7 @@
         @endif
 
         <p class="mt-6 text-lg text-slate-700">Thanks for signing up — please check your email for the verification link.
-            If you didn't receive the email, you can request another below.</p>
+            If you didn't receive the email, and after checking your spam folder thoroughly, you can request another verification link below.</p>
 
         <form method="POST" action="{{ route('verification.send') }}" class="mt-6">
             @csrf
