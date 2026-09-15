@@ -23,6 +23,29 @@
                         <span class="h-2 w-2 rounded-full bg-indigo-300"></span>
                         <p>Find and hire the talent you need</p>
                     </div>
+                    <div class="overflow-hidden rounded-2xl border border-pink-200 bg-white shadow-sm">
+                        <table class="w-full text-left text-sm text-slate-700">
+                            <caption class="bg-pink-100 px-4 py-3 text-left font-semibold text-slate-900">
+                                Price list
+                            </caption>
+                            <thead class="border-t border-pink-200 bg-pink-50 text-xs uppercase tracking-wide text-slate-600">
+                                <tr>
+                                    <th class="px-4 py-3 font-semibold" scope="col">Product</th>
+                                    <th class="px-4 py-3 text-right font-semibold" scope="col">Price</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-pink-100">
+                                <tr>
+                                    <th class="px-4 py-3 font-medium" scope="row">Job posting for one month</th>
+                                    <td class="px-4 py-3 text-right font-semibold text-slate-900">$150 CAD</td>
+                                </tr>
+                                <tr>
+                                    <th class="px-4 py-3 font-medium" scope="row">Job posting for three months with Boost</th>
+                                    <td class="px-4 py-3 text-right font-semibold text-slate-900">$200 CAD</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </section>
 
